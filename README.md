@@ -77,11 +77,45 @@ src/
 
 ## Установка
 
-**Требования:** Python 3.10+, Chromium (через Playwright)
+**Требования:** Python 3.10+, Google Chrome (установленный в системе)
+
+### Виртуальное окружение
+
+Перед установкой зависимостей создайте и активируйте виртуальное окружение:
+
+**Windows (cmd):**
+```bat
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+**Windows (Git Bash / MSYS2):**
+```bash
+python -m venv .venv
+source .venv/Scripts/activate
+```
+
+**Linux / macOS:**
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Проверить активацию:
+```bash
+python --version   # должен показать Python 3.10+
+pip --version
+```
+
+Деактивировать окружение после работы: `deactivate`
+
+---
+
+### Зависимости и конфигурация
 
 ```bash
 pip install -r requirements.txt
-playwright install chromium
+playwright install chrome
 cp .env.example .env
 # Открыть .env и указать OPENAI_API_KEY
 ```

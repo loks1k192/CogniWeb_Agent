@@ -87,10 +87,14 @@ class BrowserService:
             self.playwright = await async_playwright().start()
             
             # Launch browser (persistent context for session reuse)
+            # Resolve browser channel (None = bundled Chromium, "chrome" = system Chrome)
+            channel = self.settings.chrome_channel or None
+
             if self.settings.user_data_dir:
                 # Persistent context maintains cookies/localStorage across runs
                 self.context = await self.playwright.chromium.launch_persistent_context(
                     user_data_dir=str(self.settings.user_data_dir),
+                    channel=channel,
                     headless=self.settings.headless,
                     slow_mo=self.settings.slow_mo,
                     args=[
@@ -104,6 +108,7 @@ class BrowserService:
             else:
                 # Non-persistent mode
                 self.browser = await self.playwright.chromium.launch(
+                    channel=channel,
                     headless=self.settings.headless,
                     slow_mo=self.settings.slow_mo,
                 )

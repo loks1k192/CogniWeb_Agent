@@ -156,7 +156,13 @@ class Settings(BaseSettings):
         alias="SLOW_MO",
         description="Milliseconds delay between actions (anti-fingerprint)"
     )
-    
+
+    chrome_channel: Optional[str] = Field(
+        default="chrome",
+        alias="CHROME_CHANNEL",
+        description="Browser channel: 'chrome' (system Google Chrome), 'msedge', or empty string for Playwright bundled Chromium"
+    )
+
     page_load_timeout: int = Field(
         default=60000,
         ge=5000,
