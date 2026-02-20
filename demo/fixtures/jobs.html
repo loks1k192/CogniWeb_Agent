@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>TechJobs — AI &amp; Software Positions</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f7fb; color: #333; }
+    header { background: #1a1a2e; color: white; padding: 14px 24px; display: flex; align-items: center; gap: 20px; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    nav a { color: #aaa; text-decoration: none; margin-right: 16px; }
+    nav a:hover { color: white; }
+    .search-area { background: white; padding: 20px 24px; border-bottom: 1px solid #ddd; display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-area input, .search-area select { padding: 10px 14px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.95rem; }
+    .search-input { flex: 1; min-width: 200px; }
+    .search-btn { padding: 10px 24px; background: #1a1a2e; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95rem; }
+    .search-btn:hover { background: #2d2d4e; }
+    .filter-bar { padding: 12px 24px; display: flex; gap: 8px; flex-wrap: wrap; background: #f0f2f8; border-bottom: 1px solid #ddd; }
+    .filter-chip { padding: 5px 14px; border: 1px solid #bbb; border-radius: 20px; background: white; cursor: pointer; font-size: 0.85rem; }
+    .filter-chip.active { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+    main { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; color: #555; font-size: 0.9rem; }
+    select.sort-select { padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; }
+    .job-card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; gap: 16px; }
+    .company-logo { width: 54px; height: 54px; border-radius: 8px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0; }
+    .job-info { flex: 1; }
+    .job-title { font-size: 1.05rem; font-weight: bold; color: #1a1a2e; margin-bottom: 3px; }
+    .company-name { color: #555; margin-bottom: 6px; }
+    .job-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .tag { padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; background: #e8f0fe; color: #1a1a2e; }
+    .tag.remote { background: #e8f5e9; color: #2e7d32; }
+    .tag.salary { background: #fff3e0; color: #e65100; }
+    .job-meta { font-size: 0.85rem; color: #777; }
+    .job-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0; }
+    .apply-btn { padding: 9px 20px; background: #4caf50; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; white-space: nowrap; }
+    .apply-btn:hover { background: #388e3c; }
+    .save-btn { padding: 8px 16px; border: 1px solid #ccc; background: white; border-radius: 6px; cursor: pointer; font-size: 0.85rem; }
+    .save-btn:hover { background: #f0f0f0; }
+    .new-badge { background: #e53935; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; margin-left: 8px; vertical-align: middle; }
+    .pagination { display: flex; gap: 6px; justify-content: center; margin-top: 24px; }
+    .page-btn { padding: 8px 14px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; background: white; }
+    .page-btn.active { background: #1a1a2e; color: white; border-color: #1a1a2e; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>TechJobs</h1>
+  <nav>
+    <a href="#">Jobs</a>
+    <a href="#">Companies</a>
+    <a href="#">Salaries</a>
+    <a href="#">Post a Job</a>
+  </nav>
+</header>
+
+<div class="search-area">
+  <input class="search-input" type="text" placeholder="Job title, keywords, company...">
+  <input type="text" placeholder="Location or Remote">
+  <select>
+    <option>All experience levels</option>
+    <option>Junior</option>
+    <option>Mid-level</option>
+    <option>Senior</option>
+    <option>Lead / Staff</option>
+  </select>
+  <button class="search-btn">Search Jobs</button>
+</div>
+
+<div class="filter-bar">
+  <button class="filter-chip active">All</button>
+  <button class="filter-chip">Full-time</button>
+  <button class="filter-chip">Part-time</button>
+  <button class="filter-chip">Remote</button>
+  <button class="filter-chip">AI / ML</button>
+  <button class="filter-chip">Backend</button>
+  <button class="filter-chip">Frontend</button>
+</div>
+
+<main>
+  <div class="results-header">
+    <span>Showing <strong>5</strong> positions</span>
+    <select class="sort-select">
+      <option>Sort by: Most Relevant</option>
+      <option>Sort by: Date Posted</option>
+      <option>Sort by: Salary (high to low)</option>
+    </select>
+  </div>
+
+  <!-- Job 1 -->
+  <div class="job-card">
+    <div class="company-logo">🤖</div>
+    <div class="job-info">
+      <div class="job-title">Senior AI Engineer <span class="new-badge">NEW</span></div>
+      <div class="company-name">NeuralCraft Inc.</div>
+      <div class="job-tags">
+        <span class="tag">Python</span>
+        <span class="tag">PyTorch</span>
+        <span class="tag">LLM</span>
+        <span class="tag remote">Remote</span>
+        <span class="tag salary">$140k – $180k</span>
+      </div>
+      <div class="job-meta">San Francisco, CA (Remote OK) · Full-time · Posted 2 days ago</div>
+    </div>
+    <div class="job-actions">
+      <button class="apply-btn" data-job="Senior AI Engineer at NeuralCraft">Apply Now</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <!-- Job 2 -->
+  <div class="job-card">
+    <div class="company-logo">🧠</div>
+    <div class="job-info">
+      <div class="job-title">Machine Learning Engineer</div>
+      <div class="company-name">DeepMind Labs</div>
+      <div class="job-tags">
+        <span class="tag">TensorFlow</span>
+        <span class="tag">Kubernetes</span>
+        <span class="tag">MLOps</span>
+        <span class="tag salary">$130k – $160k</span>
+      </div>
+      <div class="job-meta">London, UK · Full-time · Posted 5 days ago</div>
+    </div>
+    <div class="job-actions">
+      <button class="apply-btn" data-job="ML Engineer at DeepMind Labs">Apply Now</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <!-- Job 3 -->
+  <div class="job-card">
+    <div class="company-logo">🔮</div>
+    <div class="job-info">
+      <div class="job-title">LLM Application Developer <span class="new-badge">NEW</span></div>
+      <div class="company-name">Promptly AI</div>
+      <div class="job-tags">
+        <span class="tag">OpenAI API</span>
+        <span class="tag">LangChain</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag remote">Remote</span>
+        <span class="tag salary">$100k – $140k</span>
+      </div>
+      <div class="job-meta">New York, NY (Remote OK) · Full-time · Posted 1 day ago</div>
+    </div>
+    <div class="job-actions">
+      <button class="apply-btn" data-job="LLM Developer at Promptly AI">Apply Now</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <!-- Job 4 -->
+  <div class="job-card">
+    <div class="company-logo">⚡</div>
+    <div class="job-info">
+      <div class="job-title">Backend Engineer — AI Infrastructure</div>
+      <div class="company-name">ScaleAI Systems</div>
+      <div class="job-tags">
+        <span class="tag">Go</span>
+        <span class="tag">Python</span>
+        <span class="tag">gRPC</span>
+        <span class="tag">Distributed Systems</span>
+        <span class="tag salary">$150k – $190k</span>
+      </div>
+      <div class="job-meta">Austin, TX · Full-time · Posted 1 week ago</div>
+    </div>
+    <div class="job-actions">
+      <button class="apply-btn" data-job="Backend AI Engineer at ScaleAI Systems">Apply Now</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <!-- Job 5 -->
+  <div class="job-card">
+    <div class="company-logo">🌐</div>
+    <div class="job-info">
+      <div class="job-title">AI Product Manager</div>
+      <div class="company-name">FutureTech Corp</div>
+      <div class="job-tags">
+        <span class="tag">Product Strategy</span>
+        <span class="tag">AI/ML</span>
+        <span class="tag remote">Remote</span>
+        <span class="tag salary">$120k – $150k</span>
+      </div>
+      <div class="job-meta">Remote, Worldwide · Full-time · Posted 3 days ago</div>
+    </div>
+    <div class="job-actions">
+      <button class="apply-btn" data-job="AI PM at FutureTech Corp">Apply Now</button>
+      <button class="save-btn">Save</button>
+    </div>
+  </div>
+
+  <div class="pagination">
+    <button class="page-btn active">1</button>
+    <button class="page-btn">2</button>
+    <button class="page-btn">3</button>
+    <button class="page-btn">Next →</button>
+  </div>
+</main>
+
+<script>
+document.querySelectorAll('.apply-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const job = this.dataset.job;
+    alert(`Opening application form for: ${job}\n\nIn a real scenario, this would open the application page.`);
+  });
+});
+document.querySelectorAll('.save-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.textContent = this.textContent === 'Save' ? '✓ Saved' : 'Save';
+  });
+});
+document.querySelectorAll('.filter-chip').forEach(chip => {
+  chip.addEventListener('click', function() {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

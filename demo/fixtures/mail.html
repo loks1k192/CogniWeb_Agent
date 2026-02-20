@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Inbox — DemoMail</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+    header { background: #4a90d9; color: white; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    .toolbar { background: white; padding: 8px 16px; border-bottom: 1px solid #ddd; display: flex; gap: 8px; }
+    button { padding: 6px 14px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #e8e8e8; }
+    button.danger { border-color: #d9534f; color: #d9534f; }
+    button.danger:hover { background: #fdf2f2; }
+    .compose-btn { background: #4a90d9; color: white; border-color: #4a90d9; }
+    .compose-btn:hover { background: #357abd; }
+    table { width: 100%; border-collapse: collapse; background: white; }
+    thead { background: #f8f8f8; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #eee; }
+    th { font-size: 0.85rem; color: #666; }
+    tr:hover { background: #f0f7ff; }
+    tr.unread td { font-weight: bold; }
+    td input[type=checkbox] { cursor: pointer; }
+    .sender { width: 180px; }
+    .subject { }
+    .date { width: 110px; color: #777; font-size: 0.9rem; }
+    .badge { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 0.75rem; }
+    .badge.spam { background: #ffe0e0; color: #c0392b; }
+    .badge.promo { background: #fff3cd; color: #856404; }
+    .search-bar { flex: 1; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>DemoMail</h1>
+  <input class="search-bar" type="text" placeholder="Search email...">
+  <button class="compose-btn">Compose</button>
+</header>
+
+<div class="toolbar">
+  <input type="checkbox" id="select-all" title="Select all">
+  <button id="btn-delete" class="danger">Delete selected</button>
+  <button id="btn-spam">Mark as spam</button>
+  <button id="btn-read">Mark as read</button>
+  <button id="btn-archive">Archive</button>
+  <button id="btn-refresh">Refresh</button>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th class="sender">From</th>
+      <th class="subject">Subject</th>
+      <th class="date">Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="unread">
+      <td><input type="checkbox" name="email" value="1"></td>
+      <td>Alice Johnson</td>
+      <td>Project update — Q1 milestones</td>
+      <td>Feb 20, 09:41</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="2"></td>
+      <td>newsletter@offers.com</td>
+      <td>🔥 50% OFF today only! <span class="badge promo">Promo</span></td>
+      <td>Feb 20, 08:15</td>
+    </tr>
+    <tr class="unread">
+      <td><input type="checkbox" name="email" value="3"></td>
+      <td>Bob Smith</td>
+      <td>Meeting rescheduled to Thursday</td>
+      <td>Feb 19, 17:22</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="4"></td>
+      <td>no-reply@lottery-winner.net</td>
+      <td>You have won $1,000,000! <span class="badge spam">Spam</span></td>
+      <td>Feb 19, 14:05</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="5"></td>
+      <td>Carol White</td>
+      <td>Re: Design review feedback</td>
+      <td>Feb 19, 11:30</td>
+    </tr>
+    <tr class="unread">
+      <td><input type="checkbox" name="email" value="6"></td>
+      <td>support@github.com</td>
+      <td>Your pull request was merged</td>
+      <td>Feb 18, 23:58</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="7"></td>
+      <td>spam@pills-cheap.biz</td>
+      <td>Buy cheap meds online <span class="badge spam">Spam</span></td>
+      <td>Feb 18, 20:11</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="8"></td>
+      <td>David Lee</td>
+      <td>Invoice #2047 attached</td>
+      <td>Feb 18, 15:44</td>
+    </tr>
+    <tr class="unread">
+      <td><input type="checkbox" name="email" value="9"></td>
+      <td>Eve Martinez</td>
+      <td>Invitation: team lunch on Friday</td>
+      <td>Feb 17, 12:00</td>
+    </tr>
+    <tr>
+      <td><input type="checkbox" name="email" value="10"></td>
+      <td>alerts@bank.demo</td>
+      <td>Your monthly statement is ready</td>
+      <td>Feb 17, 09:00</td>
+    </tr>
+  </tbody>
+</table>
+
+<script>
+document.getElementById('select-all').addEventListener('change', function() {
+  document.querySelectorAll('input[name=email]').forEach(cb => cb.checked = this.checked);
+});
+document.getElementById('btn-delete').addEventListener('click', function() {
+  const checked = document.querySelectorAll('input[name=email]:checked');
+  if (checked.length === 0) { alert('Select at least one email first.'); return; }
+  checked.forEach(cb => cb.closest('tr').remove());
+});
+document.getElementById('btn-spam').addEventListener('click', function() {
+  const checked = document.querySelectorAll('input[name=email]:checked');
+  alert(`Marked ${checked.length} email(s) as spam.`);
+});
+document.getElementById('btn-read').addEventListener('click', function() {
+  document.querySelectorAll('input[name=email]:checked').forEach(cb => {
+    cb.closest('tr').classList.remove('unread');
+  });
+});
+document.getElementById('btn-archive').addEventListener('click', function() {
+  const checked = document.querySelectorAll('input[name=email]:checked');
+  alert(`Archived ${checked.length} email(s).`);
+});
+</script>
+</body>
+</html>

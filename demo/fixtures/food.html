@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>QuickBite — Order Food Online</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff9f0; color: #333; }
+    header { background: #e8401c; color: white; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    .cart-indicator { background: white; color: #e8401c; padding: 6px 14px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    main { display: flex; gap: 0; max-width: 1100px; margin: 0 auto; padding: 24px 16px; }
+    .menu-section { flex: 2; }
+    .cart-section { flex: 1; margin-left: 24px; }
+    h2 { font-size: 1.2rem; border-bottom: 2px solid #e8401c; padding-bottom: 6px; }
+    .category-tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .tab { padding: 6px 16px; border: 1px solid #ccc; border-radius: 20px; cursor: pointer; background: white; }
+    .tab.active { background: #e8401c; color: white; border-color: #e8401c; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+    .menu-card { background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.1); }
+    .menu-card-img { width: 100%; height: 100px; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .menu-card-body { padding: 10px; }
+    .menu-card-name { font-weight: bold; margin-bottom: 4px; }
+    .menu-card-desc { font-size: 0.85rem; color: #666; margin-bottom: 8px; }
+    .menu-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-weight: bold; color: #e8401c; }
+    .add-btn { background: #e8401c; color: white; border: none; padding: 6px 14px; border-radius: 4px; cursor: pointer; }
+    .add-btn:hover { background: #c43518; }
+    .cart-box { background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.1); position: sticky; top: 20px; }
+    .cart-empty { color: #999; text-align: center; padding: 20px 0; }
+    .cart-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 0.9rem; }
+    .cart-item-controls { display: flex; gap: 6px; align-items: center; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid #ccc; background: white; border-radius: 4px; cursor: pointer; font-size: 1rem; }
+    .qty-btn:hover { background: #f0f0f0; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: bold; padding: 12px 0 8px; border-top: 2px solid #333; margin-top: 8px; }
+    .checkout-btn { width: 100%; padding: 12px; background: #2ecc71; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .checkout-btn:hover { background: #27ae60; }
+    .pay-btn { width: 100%; padding: 12px; background: #e8401c; color: white; border: none; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .pay-btn:hover { background: #c43518; }
+    .promo-row { display: flex; gap: 8px; margin-top: 10px; }
+    .promo-input { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    .apply-promo-btn { padding: 8px 14px; border: 1px solid #ccc; border-radius: 4px; cursor: pointer; background: white; }
+    #cart-count { display: inline-block; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🍔 QuickBite</h1>
+  <div class="cart-indicator" id="cart-icon">Cart (<span id="cart-count">0</span> items)</div>
+</header>
+
+<main>
+  <section class="menu-section">
+    <h2>Menu</h2>
+    <div class="category-tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="burgers">Burgers</button>
+      <button class="tab" data-cat="pizza">Pizza</button>
+      <button class="tab" data-cat="sides">Sides</button>
+      <button class="tab" data-cat="drinks">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menu-grid">
+      <div class="menu-card" data-cat="burgers">
+        <div class="menu-card-img">🍔</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Classic Burger</div>
+          <div class="menu-card-desc">Beef patty, lettuce, tomato, pickles</div>
+          <div class="menu-card-footer">
+            <span class="price">$8.99</span>
+            <button class="add-btn" data-name="Classic Burger" data-price="8.99">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="burgers">
+        <div class="menu-card-img">🥓</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">BBQ Bacon Burger</div>
+          <div class="menu-card-desc">Double patty, bacon, BBQ sauce, cheddar</div>
+          <div class="menu-card-footer">
+            <span class="price">$12.49</span>
+            <button class="add-btn" data-name="BBQ Bacon Burger" data-price="12.49">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="pizza">
+        <div class="menu-card-img">🍕</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Margherita Pizza</div>
+          <div class="menu-card-desc">Tomato sauce, mozzarella, fresh basil</div>
+          <div class="menu-card-footer">
+            <span class="price">$11.99</span>
+            <button class="add-btn" data-name="Margherita Pizza" data-price="11.99">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="pizza">
+        <div class="menu-card-img">🧀</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Four Cheese Pizza</div>
+          <div class="menu-card-desc">Mozzarella, cheddar, parmesan, gorgonzola</div>
+          <div class="menu-card-footer">
+            <span class="price">$13.99</span>
+            <button class="add-btn" data-name="Four Cheese Pizza" data-price="13.99">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="sides">
+        <div class="menu-card-img">🍟</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">French Fries</div>
+          <div class="menu-card-desc">Crispy golden fries, sea salt</div>
+          <div class="menu-card-footer">
+            <span class="price">$3.49</span>
+            <button class="add-btn" data-name="French Fries" data-price="3.49">Add to cart</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card" data-cat="drinks">
+        <div class="menu-card-img">🥤</div>
+        <div class="menu-card-body">
+          <div class="menu-card-name">Soft Drink</div>
+          <div class="menu-card-desc">Cola, Lemon, Orange — choose your flavour</div>
+          <div class="menu-card-footer">
+            <span class="price">$2.49</span>
+            <button class="add-btn" data-name="Soft Drink" data-price="2.49">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cart-section">
+    <div class="cart-box">
+      <h2>Your Cart</h2>
+      <div id="cart-items">
+        <p class="cart-empty">Your cart is empty</p>
+      </div>
+      <div class="promo-row">
+        <input class="promo-input" type="text" placeholder="Promo code">
+        <button class="apply-promo-btn">Apply</button>
+      </div>
+      <div class="cart-total" id="cart-total" style="display:none">
+        <span>Total:</span>
+        <span id="total-price">$0.00</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+      <button class="pay-btn" id="pay-btn">Pay Now</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const cart = {};
+
+function updateCart() {
+  const container = document.getElementById('cart-items');
+  const totalEl = document.getElementById('total-price');
+  const totalRow = document.getElementById('cart-total');
+  const countEl = document.getElementById('cart-count');
+  const keys = Object.keys(cart).filter(k => cart[k].qty > 0);
+
+  if (keys.length === 0) {
+    container.innerHTML = '<p class="cart-empty">Your cart is empty</p>';
+    totalRow.style.display = 'none';
+    countEl.textContent = '0';
+    return;
+  }
+
+  let total = 0, count = 0;
+  container.innerHTML = '';
+  keys.forEach(name => {
+    const item = cart[name];
+    const subtotal = (item.price * item.qty).toFixed(2);
+    total += item.price * item.qty;
+    count += item.qty;
+    const row = document.createElement('div');
+    row.className = 'cart-item';
+    row.innerHTML = `
+      <span>${name}</span>
+      <div class="cart-item-controls">
+        <button class="qty-btn" data-name="${name}" data-delta="-1">−</button>
+        <span>${item.qty}</span>
+        <button class="qty-btn" data-name="${name}" data-delta="1">+</button>
+        <span>$${subtotal}</span>
+      </div>`;
+    container.appendChild(row);
+  });
+  totalRow.style.display = 'flex';
+  totalEl.textContent = '$' + total.toFixed(2);
+  countEl.textContent = count;
+}
+
+document.getElementById('menu-grid').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('add-btn')) return;
+  const name = e.target.dataset.name;
+  const price = parseFloat(e.target.dataset.price);
+  if (!cart[name]) cart[name] = { price, qty: 0 };
+  cart[name].qty++;
+  updateCart();
+});
+
+document.getElementById('cart-items').addEventListener('click', function(e) {
+  if (!e.target.classList.contains('qty-btn')) return;
+  const name = e.target.dataset.name;
+  cart[name].qty += parseInt(e.target.dataset.delta);
+  if (cart[name].qty < 0) cart[name].qty = 0;
+  updateCart();
+});
+
+document.getElementById('checkout-btn').addEventListener('click', function() {
+  if (Object.keys(cart).filter(k => cart[k].qty > 0).length === 0) {
+    alert('Add items to your cart first.');
+  } else {
+    alert('Proceeding to checkout...');
+  }
+});
+
+document.getElementById('pay-btn').addEventListener('click', function() {
+  if (Object.keys(cart).filter(k => cart[k].qty > 0).length === 0) {
+    alert('Add items to your cart first.');
+  } else {
+    const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+    alert(`Payment of $${total.toFixed(2)} submitted! Thank you for your order.`);
+  }
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+    const cat = this.dataset.cat;
+    document.querySelectorAll('.menu-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  });
+});
+</script>
+</body>
+</html>
