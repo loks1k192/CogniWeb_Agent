@@ -133,6 +133,7 @@ screenshots/
 *.jpg
 *.jpeg
 *.gif
+!demo.gif
 *.webp
 error_*.html
 

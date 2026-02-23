@@ -6,7 +6,11 @@
 
 ## Демонстрация
 
-![Демонстрация WebAgent](Демонстрация%20WebAgent%20-%20Trim.gif)
+Демонстрация WebAgent
+
+<p align="center">
+  <img src="demo.gif" alt="CogniWeb Agent Quick Demo" width="800">
+</p>
 
 [Полное видео демонстрации](https://drive.google.com/drive/folders/1VFKBwQNFdr6X-XLnXytVhLQZQciMOWZa?usp=sharing)
 
