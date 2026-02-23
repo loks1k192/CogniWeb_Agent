@@ -4,6 +4,14 @@
 
 ---
 
+## Демонстрация
+
+![Демонстрация WebAgent](Демонстрация%20WebAgent%20-%20Trim.gif)
+
+[Полное видео демонстрации](https://drive.google.com/drive/folders/1VFKBwQNFdr6X-XLnXytVhLQZQciMOWZa?usp=sharing)
+
+---
+
 ## Архитектура
 
 ### Реестр подагентов (Sub-agent Registry)
